@@ -2,7 +2,7 @@
 # agentainer: start and attach to an Agentainer container with Podman or Docker.
 set -eu
 # The default tag repeats AGENTAINER_RELEASE_VERSION in versions.env, a published release.
-IMAGE=${AGENTAINER_IMAGE:-ghcr.io/chadmayfield/agentainer:0.1.0-dev.20261104.1}
+IMAGE=${AGENTAINER_IMAGE:-ghcr.io/chadmayfield/agentainer:0.1.0-dev.20261126.1}
 ENV_FILE=${AGENTAINER_ENV_FILE:-$HOME/.config/agentainer/env}
 HOME_VOLUME=${AGENTAINER_HOME_VOLUME:-agentainer-home}
 LABEL=io.github.chadmayfield.agentainer=1
