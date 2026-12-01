@@ -65,7 +65,7 @@ An upgrade keeps the directory it replaced, because another container on the sam
 
 ## Kandev
 
-[Kandev](https://github.com/kdlbs/kandev) is a web task board that runs coding agents and reviews their changes. npm package `kandev`, command `kandev`. License: AGPL-3.0-only ([npm metadata for kandev 0.102.0](https://registry.npmjs.org/kandev/0.102.0)).
+[Kandev](https://github.com/kdlbs/kandev) is a web task board that runs coding agents and reviews their changes. npm package `kandev`, command `kandev`. License: AGPL-3.0-only ([npm metadata for kandev 0.103.1](https://registry.npmjs.org/kandev/0.103.1)).
 
 Start it in a container started with a published port:
 
@@ -92,9 +92,9 @@ Not verified: this has not been run in a cluster.
 
 ## OpenChamber
 
-[OpenChamber](https://registry.npmjs.org/@openchamber/web) is a web interface for the OpenCode agent. npm package `@openchamber/web`, command `openchamber`. License: MIT, as its [README](https://unpkg.com/@openchamber/web@2.7.2/README.md) states. Its npm metadata has no license field ([npm metadata for @openchamber/web 2.7.2](https://registry.npmjs.org/@openchamber/web/2.7.2)).
+[OpenChamber](https://registry.npmjs.org/@openchamber/web) is a web interface for the OpenCode agent. npm package `@openchamber/web`, command `openchamber`. License: MIT, as its [README](https://unpkg.com/@openchamber/web@2.8.0/README.md) states. Its npm metadata has no license field ([npm metadata for @openchamber/web 2.8.0](https://registry.npmjs.org/@openchamber/web/2.8.0)).
 
-OpenChamber starts on port 3000. `--lan` makes it listen on `0.0.0.0`, and `--ui-password` protects browser access ([README](https://unpkg.com/@openchamber/web@2.7.2/README.md)). To reach it from the host, use both:
+OpenChamber starts on port 3000. `--lan` makes it listen on `0.0.0.0`, and `--ui-password` protects browser access ([README](https://unpkg.com/@openchamber/web@2.8.0/README.md)). To reach it from the host, use both:
 
 ```sh
 bin/agentainer up --publish 3000:3000 "$HOME/code"
@@ -103,13 +103,13 @@ read -rs OPENCHAMBER_UI_PASSWORD && export OPENCHAMBER_UI_PASSWORD
 openchamber --lan --port 3000
 ```
 
-OpenChamber reads `OPENCHAMBER_UI_PASSWORD` as the alternative to `--ui-password` (`bin/lib/cli-args.js` in [`@openchamber/web` 2.7.2](https://unpkg.com/@openchamber/web@2.7.2/bin/lib/cli-args.js)). A password given with `--ui-password` stays in `~/.bash_history` on the home volume, and any process in the container can read it from `/proc/<pid>/cmdline`. The variable keeps it out of both, but processes that run as the same user, the agents included, can still read it from `/proc/<pid>/environ`.
+OpenChamber reads `OPENCHAMBER_UI_PASSWORD` as the alternative to `--ui-password` (`bin/lib/cli-args.js` in [`@openchamber/web` 2.8.0](https://unpkg.com/@openchamber/web@2.8.0/bin/lib/cli-args.js)). A password given with `--ui-password` stays in `~/.bash_history` on the home volume, and any process in the container can read it from `/proc/<pid>/cmdline`. The variable keeps it out of both, but processes that run as the same user, the agents included, can still read it from `/proc/<pid>/environ`.
 
 Then open `http://localhost:3000` on the host. Its terminal uses `node-pty`. The install check runs `openchamber --version` and loads `node-pty`'s prebuilt binding, since its install script never runs.
 
 ## REA
 
-[REA](https://github.com/morluto/rea) is a reverse engineering CLI and MCP server. npm package `rea-agents`, commands `rea` and `rea-agents`. License: MIT ([npm metadata for rea-agents 6.9.0](https://registry.npmjs.org/rea-agents/6.9.0)).
+[REA](https://github.com/morluto/rea) is a reverse engineering CLI and MCP server. npm package `rea-agents`, commands `rea` and `rea-agents`. License: MIT ([npm metadata for rea-agents 6.10.1](https://registry.npmjs.org/rea-agents/6.10.1)).
 
 Install does not add REA to any agent. Run `rea-agents setup --client <agent>`, for example with `claude_code`, `codex`, `opencode` or `antigravity`.
 

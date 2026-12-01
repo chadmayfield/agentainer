@@ -17,8 +17,8 @@
 #   KELOS_FORK_COMMIT      the commit of the newest v<version>-rest.<n> tag of the
 #                          kelos-capture fork
 #   KELOS_CAPTURE_VERSION  that tag's name, which the binary reports as its version
-ARG AGENTAINER_IMAGE=ghcr.io/chadmayfield/agentainer:0.1.0-dev.20261104.1@sha256:9cf7377a12d0ebf5b82ddd742b05c412f4400979e1a687b632f31bcba6fb3f7c
-ARG GOLANG_IMAGE=docker.io/library/golang:1.27.4@sha256:5f1b98fa02fe396ebce2a0227a0e08309e11792915b9dd2e1f71053d7e7e6666
+ARG AGENTAINER_IMAGE=ghcr.io/chadmayfield/agentainer:0.1.0-dev.20261126.1@sha256:08f0e82884c9ec94d1730dc1d15e739d6621fcfb2db57b8faa7210f093451827
+ARG GOLANG_IMAGE=docker.io/library/golang:1.27.4@sha256:6c84d962396dfb090cedb41e7ec9e9f979888641bb159a317a2bcb11c4f99bd5
 ARG KELOS_FORK_COMMIT=958eadc39f5b0fe248059b719f584fcf006d02e2
 ARG KELOS_CAPTURE_VERSION=v0.65.0-rest.1
 

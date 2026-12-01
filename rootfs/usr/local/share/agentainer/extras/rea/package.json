@@ -1,7 +1,7 @@
 {
   "private": true,
   "dependencies": {
-    "rea-agents": "6.9.0"
+    "rea-agents": "6.10.1"
   },
   "overrides": {
     "glob": "14.0.3",

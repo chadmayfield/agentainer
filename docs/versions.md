@@ -135,8 +135,8 @@ A release requires a maintainer-signed tag on a release merge in `main`; a branc
 Pull an explicit version tag. Prereleases never move `latest`, so before the first stable release there is no `latest` tag:
 
 ```sh
-podman pull ghcr.io/chadmayfield/agentainer:0.1.0-dev.20261104.1
-AGENTAINER_IMAGE=ghcr.io/chadmayfield/agentainer:0.1.0-dev.20261104.1 bin/agentainer up
+podman pull ghcr.io/chadmayfield/agentainer:0.1.0-dev.20261126.1
+AGENTAINER_IMAGE=ghcr.io/chadmayfield/agentainer:0.1.0-dev.20261126.1 bin/agentainer up
 ```
 
 A version exists only after its release workflow completes. A merge to `develop` runs CI and does not publish an image. To use features merged after the newest release tag, build the image locally with `scripts/build.sh`.
@@ -157,7 +157,7 @@ Use a trusted checkout of this repository and independently installed Docker Bui
 
 ```sh
 set -eu
-version=0.1.0-dev.20261104.1
+version=0.1.0-dev.20261126.1
 git verify-tag "v$version"
 commit=$(git rev-parse "v$version^{commit}")
 # Replace this placeholder with the release's full index digest.
