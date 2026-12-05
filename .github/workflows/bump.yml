@@ -30,7 +30,7 @@ jobs:
           ref: develop
           persist-credentials: false
       - name: Install publisher signature verifier
-        uses: sigstore/cosign-installer@756fe2d284c7292c4e9b62c8a28f1e5629c59532  # v4.1.3
+        uses: sigstore/cosign-installer@881c63bd87e38389154debd8331404ce7ca8a3ab  # v4.1.4
       # The extras resolver runs npm to generate lockfiles. Node.js comes from the
       # versions.env pin, checked by build/fetch.sh, as in the image build. openssl and
       # gpg are on the runner image (actions/runner-images,
