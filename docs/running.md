@@ -32,7 +32,7 @@ N defaults to `agentainer`. These variables override the launcher's defaults:
 
 | Variable | Default |
 |---|---|
-| `AGENTAINER_IMAGE` | `ghcr.io/chadmayfield/agentainer:0.1.0-dev.20261104.1`, a published release that the scheduled pin update moves |
+| `AGENTAINER_IMAGE` | `ghcr.io/chadmayfield/agentainer:0.1.0-dev.20261126.1`, a published release that the scheduled pin update moves |
 | `AGENTAINER_ENV_FILE` | `~/.config/agentainer/env` |
 | `AGENTAINER_HOME_VOLUME` | `agentainer-home` |
 | `AGENTAINER_RUNTIME` | `podman` if installed, else `docker` |
@@ -122,7 +122,7 @@ docker run -d --name agentainer --hostname agentainer \
   -v agentainer-home:/home/agent \
   -v "$HOME/code:/workspace" -w /workspace \
   --env-file "$HOME/.config/agentainer/env" \
-  ghcr.io/chadmayfield/agentainer:0.1.0-dev.20261104.1
+  ghcr.io/chadmayfield/agentainer:0.1.0-dev.20261126.1
 docker exec -it agentainer tmux new-session -A -s main
 ```
 

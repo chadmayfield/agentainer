@@ -15,4 +15,4 @@ resources:
 # release and does not exist before the first one.
 images:
   - name: ghcr.io/chadmayfield/agentainer
-    newTag: 0.1.0-dev.20261104.1
+    newTag: 0.1.0-dev.20261126.1
