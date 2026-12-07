@@ -65,7 +65,7 @@ An upgrade keeps the directory it replaced, because another container on the sam
 
 ## Kandev
 
-[Kandev](https://github.com/kdlbs/kandev) is a web task board that runs coding agents and reviews their changes. npm package `kandev`, command `kandev`. License: AGPL-3.0-only ([npm metadata for kandev 0.103.1](https://registry.npmjs.org/kandev/0.103.1)).
+[Kandev](https://github.com/kdlbs/kandev) is a web task board that runs coding agents and reviews their changes. npm package `kandev`, command `kandev`. License: AGPL-3.0-only ([npm metadata for kandev 0.105.0](https://registry.npmjs.org/kandev/0.105.0)).
 
 Start it in a container started with a published port:
 
@@ -109,7 +109,7 @@ Then open `http://localhost:3000` on the host. Its terminal uses `node-pty`. The
 
 ## REA
 
-[REA](https://github.com/morluto/rea) is a reverse engineering CLI and MCP server. npm package `rea-agents`, commands `rea` and `rea-agents`. License: MIT ([npm metadata for rea-agents 6.10.1](https://registry.npmjs.org/rea-agents/6.10.1)).
+[REA](https://github.com/morluto/rea) is a reverse engineering CLI and MCP server. npm package `rea-agents`, commands `rea` and `rea-agents`. License: MIT ([npm metadata for rea-agents 7.0.0](https://registry.npmjs.org/rea-agents/7.0.0)).
 
 Install does not add REA to any agent. Run `rea-agents setup --client <agent>`, for example with `claude_code`, `codex`, `opencode` or `antigravity`.
 
