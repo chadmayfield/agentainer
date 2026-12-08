@@ -21,11 +21,13 @@ sys.path.insert(0, os.path.join(repo, "scripts"))
 import bump_versions  # noqa: E402
 
 # Packages whose lockfile entries may carry hasInstallScript. Extras install with
-# npm ci --ignore-scripts, so these scripts never run. node-pty is an @openchamber/web
-# dependency and frida a rea-agents optional dependency; both declare scripts.install in
-# their registry metadata (https://registry.npmjs.org/node-pty/1.2.0-beta.15,
+# npm ci --ignore-scripts, so these scripts never run. node-pty and @parcel/watcher are
+# @openchamber/web dependencies and frida a rea-agents optional dependency; all three
+# declare scripts.install in their registry metadata
+# (https://registry.npmjs.org/node-pty/1.2.0-beta.15,
+# https://registry.npmjs.org/@parcel/watcher/2.5.1,
 # https://registry.npmjs.org/frida/17.23.2).
-ALLOWED = {"node-pty", "frida"}
+ALLOWED = {"node-pty", "frida", "@parcel/watcher"}
 REGISTRY = "https://registry.npmjs.org/"
 EXPECTED = {
     "kandev": ("kandev", "no"),
