@@ -98,8 +98,9 @@ assert_eq "the waiting sync finished after the release" "0" "$("$RUNTIME" wait "
 "$RUNTIME" rm -f "$lockname" "$syncname" >/dev/null 2>&1
 assert_contains "the waiting sync still ran" "claude: w" "$(run_in $H --network none -- agentainer-mcp list 2>/dev/null)"
 
-# Codex rewrites config.toml: "codex plugin add" puts its tables between our markers and
-# "codex mcp add" drops the begin marker. A later sync must keep both. A fresh volume
+# Codex rewrites config.toml: "codex plugin add" puts its tables between our markers, and
+# "codex mcp add" dropped the begin marker up to Codex 0.172.0 and keeps it from 0.174.0.
+# A later sync must keep both in either case. A fresh volume
 # keeps our block at the end of the file, where Codex puts its new tables inside it.
 # Codex records the marketplace path, so every container mounts the fixture at /fx.
 "$RUNTIME" volume rm -f "$VOL" >/dev/null
@@ -124,9 +125,14 @@ out=$(run_in $H -v "$FX" --network none -- sh -c "agentainer-mcp sync; echo sync
 assert_contains "the sync after codex plugin add succeeds" "sync=0" "$out"
 assert_contains "the Codex plugin survives the sync" "installed: fixture-plugin@fixture-market" "$out"
 assert_contains "codex has the updated managed server" "https://mcp.example.com/b" "$out"
-# Then a server added with "codex mcp add", which removes the begin marker.
+# Then a server added with "codex mcp add". Up to Codex 0.172.0 it removed the begin
+# marker; 0.174.0 keeps it. Either is fine, but never a second marker.
 run_in $H -v "$FX" --network none -- sh -c 'codex mcp add mine -- echo hi' >/dev/null 2>&1
-assert_contains "codex mcp add removed the begin marker" "begin=0" "$(layout)"
+_layout=$(layout)
+case "$_layout" in
+begin=0* | begin=1*) pass "codex mcp add left at most one begin marker" ;;
+*) fail "codex mcp add left at most one begin marker" "got [$_layout]" ;;
+esac
 assert_contains "codex put the user's server before the end marker" "mine-before-end=True" "$(layout)"
 run_in $H --entrypoint sh -- -c 'printf "%s" "{\"mcpServers\":{\"w\":{\"url\":\"https://mcp.example.com/c\"}}}" > ~/.agentainer/mcp.json' >/dev/null
 out=$(run_in $H -v "$FX" --network none -- sh -c "agentainer-mcp sync; echo sync=\$?; $installed; codex mcp list" 2>&1)
