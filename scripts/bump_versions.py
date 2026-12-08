@@ -1060,8 +1060,13 @@ EXTRA_MIN_AGE_DAYS = 7
 # scripts/prebuild.js only checks that prebuilds/<platform>-<arch> exists
 # (https://unpkg.com/node-pty@1.2.0-beta.15/scripts/prebuild.js). rea keeps
 # optional dependencies, so frida installs without running its install script
-# (npm ci --ignore-scripts).
-INSTALL_SCRIPT_ALLOWLIST = frozenset(("node-pty", "frida"))
+# (npm ci --ignore-scripts). @parcel/watcher, an @openchamber/web dependency since
+# 2.8.1, runs scripts/build-from-source.js, which builds only when
+# npm_config_build_from_source is "true"
+# (https://unpkg.com/@parcel/watcher@2.5.1/scripts/build-from-source.js). Its binding
+# comes from the optional package @parcel/watcher-linux-<arch>-glibc, and the
+# openchamber extra keeps optional dependencies.
+INSTALL_SCRIPT_ALLOWLIST = frozenset(("node-pty", "frida", "@parcel/watcher"))
 # Both keys from https://registry.npmjs.org/-/npm/v1/keys, copied verbatim on 2026-11-01.
 NPM_KEYS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "keys", "npm-registry-keys.json")
 REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
