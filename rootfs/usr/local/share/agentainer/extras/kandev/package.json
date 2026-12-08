@@ -1,6 +1,6 @@
 {
   "private": true,
   "dependencies": {
-    "kandev": "0.103.1"
+    "kandev": "0.105.0"
   }
 }
