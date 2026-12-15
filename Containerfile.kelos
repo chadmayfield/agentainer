@@ -18,9 +18,9 @@
 #                          kelos-capture fork
 #   KELOS_CAPTURE_VERSION  that tag's name, which the binary reports as its version
 ARG AGENTAINER_IMAGE=ghcr.io/chadmayfield/agentainer:0.1.0-dev.20261126.1@sha256:08f0e82884c9ec94d1730dc1d15e739d6621fcfb2db57b8faa7210f093451827
-ARG GOLANG_IMAGE=docker.io/library/golang:1.27.4@sha256:6c84d962396dfb090cedb41e7ec9e9f979888641bb159a317a2bcb11c4f99bd5
-ARG KELOS_FORK_COMMIT=958eadc39f5b0fe248059b719f584fcf006d02e2
-ARG KELOS_CAPTURE_VERSION=v0.65.0-rest.1
+ARG GOLANG_IMAGE=docker.io/library/golang:1.27.5@sha256:69a66737734b5ce5a8fd0d5f4a6f2cfa052d4c5771d9617947b0603680551deb
+ARG KELOS_FORK_COMMIT=a2a9048ed333b0949f72b045e3b2076dadab0853
+ARG KELOS_CAPTURE_VERSION=v0.66.0-rest.1
 
 # Builds kelos-capture from source, from the fork at github.com/chadmayfield/kelos.
 # Each v<version>-rest.<n> tag there is upstream kelos-dev/kelos at release
